@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdaptIQ — Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #fffbf5;
+      color: #1e1b18;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    /* soft background blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px; left: -120px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #ffd5cb 0%, transparent 65%);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -100px; right: -100px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, #9fe3dc 0%, transparent 65%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: #ffffff;
+      border: 2px solid #ede6d6;
+      border-radius: 28px;
+      padding: 52px 48px 48px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(30,27,24,0.10);
+      position: relative;
+      animation: rise 0.6s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    /* top rainbow stripe */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 32px; right: 32px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff6b4a, #f5a623, #00a896);
+      border-radius: 0 0 100px 100px;
+    }
+
+    /* ── LOGO ── */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      animation: rise 0.6s 0.05s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    .logo-mark {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #ff6b4a, #e5523a);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(255,107,74,0.32);
+    }
+
+    .logo-mark svg { width: 20px; height: 20px; }
+
+    .logo-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e1b18;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-name em { font-style: normal; color: #ff6b4a; }
+
+    /* ── EMOJI ── */
+    .hero-emoji {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite, rise 0.6s 0.1s cubic-bezier(.4,0,.2,1) both;
+      filter: drop-shadow(0 8px 16px rgba(255,107,74,0.22));
+      line-height: 1;
+    }
+
+    /* ── HEADING ── */
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #1e1b18;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+      animation: rise 0.6s 0.15s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #ff6b4a, #f5a623);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── DESCRIPTION ── */
+    p {
+      font-size: 15px;
+      font-weight: 600;
+      color: #5c5248;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      animation: rise 0.6s 0.2s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    /* ── PILLS ── */
+    .pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      animation: rise 0.6s 0.25s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    .pill {
+      background: #f5f0e8;
+      border: 1.5px solid #ede6d6;
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #5c5248;
+    }
+
+    /* ── BUTTON ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ff6b4a, #e5523a);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 40px;
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 6px 24px rgba(255,107,74,0.35);
+      width: 100%;
+      justify-content: center;
+      animation: rise 0.6s 0.3s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(255,107,74,0.45);
+    }
+
+    .btn:active { transform: translateY(-1px); }
+
+    .btn .arrow {
+      display: inline-block;
+      transition: transform 0.22s;
+    }
+
+    .btn:hover .arrow { transform: translateX(5px); }
+
+    /* ── FOOTER NOTE ── */
+    .footer-note {
+      margin-top: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9e9284;
+      animation: rise 0.6s 0.35s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.5"/>
+        <path d="M7 10h6M10 7v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-name">Adapt<em>IQ</em></div>
+  </div>
+
+  <span class="hero-emoji">🧬</span>
+
+  <h1>Quiz that <span>adapts<br>to you</span></h1>
+
+  <p>A real Q-learning AI adjusts question difficulty after every answer — keeping you challenged at exactly the right level.</p>
+
+  <div class="pills">
+    <div class="pill">🐍 Python</div>
+    <div class="pill">🔁 Loops</div>
+    <div class="pill">⚙️ Functions</div>
+    <div class="pill">🏗️ OOP</div>
+    <div class="pill">📊 Data Structures</div>
+  </div>
+
+  <a class="btn" href="index.html">
+    Start Learning <span class="arrow">→</span>
+  </a>
+
+  <div class="footer-note">75 questions · 3 difficulty levels · AI-powered</div>
+
+</div>
+
+</body>
+</html>

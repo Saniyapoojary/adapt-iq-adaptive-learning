@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdaptIQ — Adaptive Learning System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.5"/>
+        <path d="M7 10h6M10 7v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">Adapt<em>IQ</em></div>
+    <div class="topbar-sep"></div>
+    <div class="session-info">
+      <div class="session-badge">
+        <div class="badge-dot" id="topLevelDot"></div>
+        <span id="topLevelLabel">Not Started</span>
+      </div>
+      <span id="topScoreLabel" style="font-weight:600">Score: 0</span>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-section-title">Live RL Stats</div>
+      <div class="rl-stat-grid">
+        <div class="rl-stat">
+          <div class="rl-stat-val" id="statEpsilon">1.00</div>
+          <div class="rl-stat-lbl">Epsilon (ε)</div>
+        </div>
+        <div class="rl-stat">
+          <div class="rl-stat-val" id="statAlpha">0.10</div>
+          <div class="rl-stat-lbl">Alpha (α)</div>
+        </div>
+        <div class="rl-stat">
+          <div class="rl-stat-val" id="statGamma">0.90</div>
+          <div class="rl-stat-lbl">Gamma (γ)</div>
+        </div>
+        <div class="rl-stat">
+          <div class="rl-stat-val" id="statUpdates">0</div>
+          <div class="rl-stat-lbl">Q-Updates</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Q-Table (State × Action)</div>
+      <div class="q-table-wrap">
+        <div class="q-table-head">
+          <div class="q-th">State</div>
+          <div class="q-th">Easy</div>
+          <div class="q-th">Medium</div>
+          <div class="q-th">Hard</div>
+        </div>
+        <div class="q-table-body" id="qTableBody">
+          <!-- JS fills this -->
+        </div>
+      </div>
+      <div style="font-size:10px;color:var(--ink3);margin-top:6px;line-height:1.5">
+        Highlighted cell = best action per state. Updates after each answer.
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Current Difficulty</div>
+      <div class="diff-gauge-wrap">
+        <div class="diff-track" id="diffTrack">
+          <div class="diff-seg" id="seg0"></div>
+          <div class="diff-seg" id="seg1"></div>
+          <div class="diff-seg" id="seg2"></div>
+          <div class="diff-seg" id="seg3"></div>
+          <div class="diff-seg" id="seg4"></div>
+        </div>
+        <div class="diff-labels">
+          <span>Easy</span><span>Medium</span><span>Hard</span>
+        </div>
+        <div class="diff-current-label" id="diffCurrentLabel">—</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Session Log</div>
+      <div class="session-log" id="sessionLog">
+        <div style="font-size:11px;color:var(--ink3);padding:4px 6px;">No activity yet.</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- WELCOME SCREEN -->
+    <div class="screen active" id="screen-welcome">
+      <div class="welcome-hero">
+        <div class="welcome-text">
+          <div class="welcome-tag">🧠 Powered by Q-Learning RL</div>
+          <h1 class="welcome-title">Learn at your<br><em>own pace</em></h1>
+          <p class="welcome-desc">
+            This system adapts to <em>you</em>. It starts at Medium difficulty and uses a
+            <strong>Q-learning algorithm</strong> to automatically raise or lower question difficulty
+            based on your answers — learning the best strategy to help you grow.
+          </p>
+          <div class="form-row">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" id="studentName" type="text" placeholder="Enter your name..." maxlength="40">
+          </div>
+          <div class="form-label" style="margin-bottom:10px">Choose Topic</div>
+          <div class="topic-chips">
+            <button class="topic-chip active" onclick="selectChip(this,'python')">🐍 Python</button>
+            <button class="topic-chip" onclick="selectChip(this,'loops')">🔁 Loops</button>
+            <button class="topic-chip" onclick="selectChip(this,'functions')">⚙️ Functions</button>
+            <button class="topic-chip" onclick="selectChip(this,'oop')">🏗️ OOP</button>
+            <button class="topic-chip" onclick="selectChip(this,'dsa')">📊 Data Structures</button>
+          </div>
+          <button class="btn-start" onclick="startQuiz()">Begin Adaptive Quiz →</button>
+        </div>
+        <div class="welcome-visual">
+          <div class="vis-brain">🧬</div>
+          <div class="vis-caption">Q-learning adjusts<br>difficulty in real time</div>
+        </div>
+      </div>
+
+      <div class="how-it-works">
+        <h2 class="section-h">How Q-Learning Adapts to You</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-icon">❓</div>
+            <div class="step-title">Answer MCQ</div>
+            <div class="step-desc">System picks a question at your current difficulty level (starts Medium).</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-icon">🎯</div>
+            <div class="step-title">Reward Signal</div>
+            <div class="step-desc">Correct → positive reward. Wrong → negative reward. Hard questions earn more.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-icon">📐</div>
+            <div class="step-title">Bellman Update</div>
+            <div class="step-desc">Q-table updated using Q(s,a) ← Q(s,a) + α[r + γ·max Q(s') - Q(s,a)]</div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-icon">🔀</div>
+            <div class="step-title">Next Difficulty</div>
+            <div class="step-desc">Agent picks best action (ε-greedy) — stay, go up, or go down in difficulty.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div class="screen" id="screen-quiz">
+      <div class="quiz-header">
+        <div class="qh-left">
+          <div class="qh-name" id="qhName">Student</div>
+          <div class="qh-meta" id="qhMeta">Question 1 of 10 · Python</div>
+        </div>
+        <div class="qh-progress">
+          <div class="qh-prog-label">
+            <span>Progress</span>
+            <span id="qhProgPct">0%</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill" id="progFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="qh-score">
+          <div class="score-num" id="qhScore">0</div>
+          <div class="score-lbl">POINTS</div>
+        </div>
+      </div>
+
+      <div class="diff-row">
+        <div class="diff-chip medium" id="diffChip">● Medium</div>
+        <div class="rl-note" id="rlNote">ε = 1.00 · exploring</div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="q-topic-tag"><span id="qTopicTag">Python</span> · <span class="q-number" id="qNum">Q1</span></div>
+        <div class="q-text" id="qText">Loading...</div>
+        <div class="q-code-block" id="qCode" style="display:none"></div>
+        <div class="options" id="qOptions"></div>
+
+        <div class="feedback-panel" id="feedbackPanel">
+          <div class="fb-icon" id="fbIcon"></div>
+          <div class="fb-body">
+            <div class="fb-title" id="fbTitle"></div>
+            <div class="fb-detail" id="fbDetail"></div>
+          </div>
+          <div class="fb-rl-box">
+            <div class="fb-rl-label">Reward</div>
+            <div class="fb-rl-val" id="fbReward"></div>
+          </div>
+        </div>
+
+        <div class="rl-transition" id="rlTransition">
+          <div class="rlt-icon" id="rltIcon"></div>
+          <div class="rlt-text">
+            <div class="rlt-title" id="rltTitle"></div>
+            <div class="rlt-sub" id="rltSub"></div>
+          </div>
+        </div>
+
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="screen" id="screen-result">
+      <div class="result-hero">
+        <span class="result-icon" id="resIcon">🏆</span>
+        <div class="result-level-pill" id="resLevelPill">⭐ Intermediate</div>
+        <h2 class="result-title" id="resTitle">Great performance!</h2>
+        <p class="result-desc" id="resDesc"></p>
+
+        <div class="result-stats-row">
+          <div class="rs-box">
+            <div class="rs-val" id="rsTotalScore">0</div>
+            <div class="rs-lbl">Total Score</div>
+          </div>
+          <div class="rs-box">
+            <div class="rs-val" id="rsAccuracy">0%</div>
+            <div class="rs-lbl">Accuracy</div>
+          </div>
+          <div class="rs-box">
+            <div class="rs-val" id="rsCorrect">0/0</div>
+            <div class="rs-lbl">Correct</div>
+          </div>
+          <div class="rs-box">
+            <div class="rs-val" id="rsFinalLevel">—</div>
+            <div class="rs-lbl">Final Level</div>
+          </div>
+        </div>
+
+        <div class="breakdown-section">
+          <div class="bd-title">Performance by Difficulty</div>
+          <div class="bd-row">
+            <div class="bd-lbl">🟢 Easy</div>
+            <div class="bd-track"><div class="bd-fill" id="bdEasy" style="background:var(--green);width:0%"></div></div>
+            <div class="bd-num" id="bdEasyNum">0/0</div>
+          </div>
+          <div class="bd-row">
+            <div class="bd-lbl">🟡 Medium</div>
+            <div class="bd-track"><div class="bd-fill" id="bdMed" style="background:var(--gold);width:0%"></div></div>
+            <div class="bd-num" id="bdMedNum">0/0</div>
+          </div>
+          <div class="bd-row">
+            <div class="bd-lbl">🔴 Hard</div>
+            <div class="bd-track"><div class="bd-fill" id="bdHard" style="background:var(--red);width:0%"></div></div>
+            <div class="bd-num" id="bdHardNum">0/0</div>
+          </div>
+        </div>
+
+        <div class="rl-journey">
+          <div class="journey-title">RL Difficulty Journey</div>
+          <div class="journey-track" id="journeyTrack"></div>
+        </div>
+
+        <div class="result-btns">
+          <button class="btn-result-primary" onclick="restartQuiz()">Try Again</button>
+          <button class="btn-result-outline" onclick="backToHome()">Change Topic</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
